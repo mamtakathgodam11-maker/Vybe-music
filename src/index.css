@@ -1,0 +1,461 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* LIGHT MODE — White & Red Crisp Studio Palette */
+    --bg-canvas: #f7f7f9;
+    --bg-sidebar: #ffffff;
+    --bg-surface: #ffffff;
+    --bg-surface-2: #ffffff;
+    --bg-surface-hover: #f2f2f5;
+    --bg-elevated: #efeff3;
+    --bg-player: #ffffff;
+
+    --text-primary: #111113;
+    --text-secondary: #52525b;
+    --text-muted: #71717a;
+    --text-on-accent: #ffffff;
+
+    /* Subtle Hairlines & Elevation (Light) */
+    --brutal-border: rgba(17, 17, 19, 0.08);
+    --brutal-border-muted: rgba(17, 17, 19, 0.08);
+    --brutal-shadow-ink: rgba(17, 17, 19, 0.12);
+    --brutal-shadow-xs: none;
+    --brutal-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+    --brutal-shadow-card: 0 4px 16px rgba(0, 0, 0, 0.05);
+    --brutal-shadow-card-hover: 0 10px 28px rgba(0, 0, 0, 0.1);
+    --brutal-shadow-hero: 0 10px 30px rgba(0, 0, 0, 0.07);
+    --brutal-shadow-modal: 0 24px 56px rgba(0, 0, 0, 0.22);
+
+    --border-sketch: rgba(17, 17, 19, 0.1);
+    --border-sketch-strong: rgba(17, 17, 19, 0.18);
+    --border-subtle: rgba(17, 17, 19, 0.08);
+    --shadow-sketch: 0 4px 14px rgba(0, 0, 0, 0.05);
+    --shadow-sketch-hover: 0 8px 24px rgba(0, 0, 0, 0.11);
+    --shadow-sketch-lg: 0 20px 48px rgba(0, 0, 0, 0.18);
+
+    /* Signature Crimson Red Default (Dynamically Overridden Per Song) */
+    --spotify-green: #d90429;
+    --spotify-green-bright: #ef233c;
+    --brutal-primary: #d90429;
+    --accent-ink: #b80021;
+    --pencil-green: #d90429;
+    --pencil-purple: #7c3aed;
+    --pencil-pink: #db2777;
+    --pencil-cyan: #0284c7;
+    --pencil-orange: #ea580c;
+    --pencil-yellow: #ca8a04;
+
+    --pencil-green-soft: rgba(217, 4, 41, 0.12);
+    --pencil-purple-soft: rgba(124, 58, 237, 0.12);
+    --pencil-pink-soft: rgba(219, 39, 119, 0.12);
+    --pencil-cyan-soft: rgba(2, 132, 199, 0.12);
+    --pencil-orange-soft: rgba(234, 88, 12, 0.12);
+    --pencil-yellow-soft: rgba(202, 138, 4, 0.12);
+
+    --slider-track: #d4d4d8;
+    --slider-thumb: #111113;
+    --play-btn-bg: #d90429;
+    --play-btn-fg: #ffffff;
+    --hero-wash: linear-gradient(180deg, rgba(217, 4, 41, 0.16) 0%, rgba(255, 255, 255, 0) 270px);
+  }
+
+  .dark {
+    /* DARK MODE (DEFAULT) — Red & Black High-Contrast Studio Palette */
+    --bg-canvas: #000000;
+    --bg-sidebar: #0a0a0c;
+    --bg-surface: #101012;
+    --bg-surface-2: #17171a;
+    --bg-surface-hover: #232328;
+    --bg-elevated: #1e1e22;
+    --bg-player: #050506;
+
+    --text-primary: #ffffff;
+    --text-secondary: #b4b4bc;
+    --text-muted: #7c7c86;
+    --text-on-accent: #ffffff;
+
+    /* Subtle Surfaces & Soft Elevation (Dark) */
+    --brutal-border: rgba(255, 255, 255, 0.08);
+    --brutal-border-muted: rgba(255, 255, 255, 0.08);
+    --brutal-shadow-ink: rgba(0, 0, 0, 0.65);
+    --brutal-shadow-xs: none;
+    --brutal-shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.35);
+    --brutal-shadow-card: 0 8px 24px rgba(0, 0, 0, 0.45);
+    --brutal-shadow-card-hover: 0 12px 32px rgba(0, 0, 0, 0.6);
+    --brutal-shadow-hero: 0 12px 36px rgba(0, 0, 0, 0.5);
+    --brutal-shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.8);
+
+    --border-sketch: rgba(255, 255, 255, 0.1);
+    --border-sketch-strong: rgba(255, 255, 255, 0.18);
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --shadow-sketch: 0 8px 24px rgba(0, 0, 0, 0.45);
+    --shadow-sketch-hover: 0 12px 32px rgba(0, 0, 0, 0.6);
+    --shadow-sketch-lg: 0 24px 64px rgba(0, 0, 0, 0.8);
+
+    /* Signature Vivid Red Default (Dynamically Overridden Per Song) */
+    --spotify-green: #e50914;
+    --spotify-green-bright: #ff2a36;
+    --brutal-primary: #e50914;
+    --accent-ink: #ff4d58;
+    --pencil-green: #e50914;
+    --pencil-purple: #a78bfa;
+    --pencil-pink: #f472b6;
+    --pencil-cyan: #38bdf8;
+    --pencil-orange: #fb923c;
+    --pencil-yellow: #facc15;
+
+    --pencil-green-soft: rgba(229, 9, 20, 0.18);
+    --pencil-purple-soft: rgba(167, 139, 250, 0.16);
+    --pencil-pink-soft: rgba(244, 114, 182, 0.16);
+    --pencil-cyan-soft: rgba(56, 189, 248, 0.16);
+    --pencil-orange-soft: rgba(251, 146, 60, 0.16);
+    --pencil-yellow-soft: rgba(250, 204, 21, 0.16);
+
+    --slider-track: #3f3f46;
+    --slider-thumb: #ffffff;
+    --play-btn-bg: #e50914;
+    --play-btn-fg: #ffffff;
+    --hero-wash: linear-gradient(180deg, rgba(229, 9, 20, 0.25) 0%, rgba(16, 16, 18, 0) 300px);
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth theme transition */
+html.theme-switching,
+html.theme-switching * {
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow !important;
+  transition-duration: 220ms !important;
+  transition-timing-function: ease !important;
+}
+
+/* Clean Spotify Outer Backdrop */
+.sketch-paper-bg {
+  background-color: var(--bg-canvas);
+}
+
+/* Spotify Ambient Viewport Wash */
+.spotify-viewport-wash {
+  background-image: var(--hero-wash);
+  background-repeat: no-repeat;
+}
+
+/* Spotify Cards & Panels — Crisp 1px Structural Precision + Subtle Tactile Lift */
+.spotify-panel {
+  border-radius: 8px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.spotify-card {
+  border-radius: 8px;
+  background-color: var(--bg-surface-2);
+  border: 1px solid transparent;
+  transition: background-color 180ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease;
+}
+
+.spotify-card:hover {
+  background-color: var(--bg-surface-hover);
+  border-color: var(--border-sketch-strong);
+  transform: translateY(-2px);
+}
+
+/* Shared Classes Upgraded Smoothly to Spotify + Neo-Brutalist Minimalism */
+.brutal-panel {
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+}
+
+.brutal-card {
+  border-radius: 8px;
+  background-color: var(--bg-surface-2);
+  border: 1px solid transparent;
+  transition: background-color 180ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease;
+}
+
+.brutal-card:hover {
+  background-color: var(--bg-surface-hover);
+  border-color: var(--border-sketch-strong);
+  transform: translateY(-2px);
+}
+
+.brutal-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+
+.sketch-box {
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.sketch-box-alt {
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.sketch-card-interactive {
+  transition: background-color 180ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease;
+}
+
+.sketch-card-interactive:hover {
+  background-color: var(--bg-surface-hover);
+  transform: translateY(-2px);
+}
+
+/* Spotify Pill Chips & Buttons */
+.sketch-pill {
+  border-radius: 9999px;
+  border: 1px solid var(--border-subtle);
+  transition: transform 150ms ease, background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.sketch-pill:hover:not(:disabled) {
+  transform: scale(1.02);
+}
+
+.sketch-pill:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Spotify Primary Action Pill / Circle Play CTA */
+.sketch-btn {
+  border-radius: 9999px;
+  border: none;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), filter 160ms ease, background-color 160ms ease, opacity 180ms ease;
+}
+
+.sketch-btn:hover:not(:disabled) {
+  transform: scale(1.05);
+  filter: brightness(1.06);
+}
+
+.sketch-btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+/* Spotify Rounded Search & Form Inputs */
+.sketch-input {
+  border-radius: 9999px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+textarea.sketch-input,
+input[type='text'].sketch-input-rect,
+input[type='email'].sketch-input,
+input[type='password'].sketch-input {
+  border-radius: 8px;
+}
+
+.sketch-input:hover {
+  background-color: var(--bg-surface-hover);
+  border-color: var(--border-sketch-strong);
+}
+
+.sketch-input:focus {
+  outline: none;
+  border-color: var(--text-primary);
+  background-color: var(--bg-surface-hover);
+}
+
+/* Spotify Lyrics Surface */
+.sketch-notebook {
+  background-color: var(--bg-surface-2);
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+}
+
+/* Lightweight GPU Animations (150–240ms) */
+@keyframes sketchReveal {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-sketch-reveal {
+  animation: sketchReveal 190ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes heartPop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.26);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-heart-pop {
+  animation: heartPop 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes trackSwap {
+  from {
+    opacity: 0.45;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-track-swap {
+  animation: trackSwap 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes eqPulse {
+  0%,
+  100% {
+    transform: scaleY(0.22);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.pencil-viz-bar {
+  transform-origin: bottom center;
+  animation: eqPulse var(--bar-dur, 720ms) ease-in-out var(--bar-delay, 0ms) infinite;
+}
+
+.pencil-viz-bar-paused {
+  transform-origin: bottom center;
+  transform: scaleY(0.24);
+  transition: transform 200ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sketch-reveal,
+  .animate-heart-pop,
+  .animate-track-swap,
+  .pencil-viz-bar {
+    animation: none !important;
+  }
+  .spotify-card:hover,
+  .brutal-card:hover,
+  .sketch-card-interactive:hover,
+  .sketch-btn:hover:not(:disabled),
+  .sketch-pill:hover:not(:disabled) {
+    transform: none !important;
+  }
+}
+
+/* Clean Spotify Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 128, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 128, 128, 0.55);
+}
+
+/* Spotify Sleek Thin Scrubber & Volume Sliders */
+input[type='range'].vybe-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 9999px;
+  height: 4px;
+}
+
+input[type='range'].vybe-slider:focus {
+  outline: none;
+}
+
+input[type='range'].vybe-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+}
+
+input[type='range'].vybe-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: var(--slider-thumb);
+  border: none;
+  margin-top: -4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+  transition: transform 120ms ease;
+}
+
+input[type='range'].vybe-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.18);
+}
+
+input[type='range'].vybe-slider::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+}
+
+input[type='range'].vybe-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: none;
+  border-radius: 9999px;
+  background: var(--slider-thumb);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}

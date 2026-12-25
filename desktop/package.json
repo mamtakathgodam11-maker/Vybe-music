@@ -1,0 +1,52 @@
+{
+  "name": "vybe-music-desktop",
+  "productName": "Vybe Music",
+  "version": "1.0.0",
+  "description": "Vybe Music Desktop App — Free, ad-free Spotify-inspired music streaming with offline listening and global media keys.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win",
+    "build:mac": "electron-builder --mac",
+    "build:linux": "electron-builder --linux"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.vybemusic.desktop",
+    "productName": "Vybe Music",
+    "files": [
+      "main.js",
+      "preload.js",
+      "icon.png"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "icon.png"
+    },
+    "mac": {
+      "category": "public.app-category.music",
+      "target": ["dmg", "zip"],
+      "icon": "icon.png"
+    },
+    "linux": {
+      "category": "Audio;Music",
+      "target": ["AppImage", "deb"],
+      "icon": "icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}

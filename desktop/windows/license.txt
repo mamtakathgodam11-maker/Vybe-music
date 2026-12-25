@@ -1,0 +1,23 @@
+Vybe Music Desktop Application — Free & Ad-Free Software License
+================================================================
+
+Version 2.0.0
+
+1. Standalone Desktop Application
+Vybe Music installs directly to the folder you choose on your Windows PC.
+All application files, playlists, and downloaded offline audio stay local
+on your computer. Vybe Music runs locally as a standalone desktop window
+with zero advertisements and zero account sign-in walls.
+
+2. Permitted Use
+You are free to install, copy, and use Vybe Music on any personal Windows
+computer at no cost.
+
+3. Uninstall Anytime
+You may remove Vybe Music completely at any time from Windows Settings
+(Apps -> Installed Apps -> Vybe Music) or by running Uninstall.exe inside
+your chosen installation folder.
+
+4. Warranty Disclaimer
+This software is provided "as is", without warranty of any kind, express
+or implied.

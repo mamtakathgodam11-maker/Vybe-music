@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Vybe Music — Ad-Free Music Player</title>
+    <meta
+      name="description"
+      content="Free, ad-free music streaming inspired by Spotify with instant playback, top charts, 5-band equalizer, lyrics, and offline listening."
+    />
+    <meta property="og:title" content="Vybe Music — Ad-Free Music Player" />
+    <meta
+      property="og:description"
+      content="Stream millions of full-length songs free with zero ads, build playlists, and download music for offline listening."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/vybe-logo.png?v=6" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="/vybe-logo.png?v=6" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Vybe Music" />
+    <link rel="icon" href="/favicon.ico?v=6" sizes="any" />
+    <link rel="shortcut icon" href="/favicon.ico?v=6" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg?v=6" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png?v=6" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=6" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('vybe_theme_v1');
+          var theme = saved === 'light' ? 'light' : 'dark';
+          var root = document.documentElement;
+          if (theme === 'dark') {
+            root.classList.add('dark');
+          } else {
+            root.classList.remove('dark');
+          }
+          root.dataset.theme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#000000' : '#FFFFFF');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="antialiased">
+    <div id="root">
+      <!-- Instant Spotify-inspired startup splash shown before JS mounts -->
+      <div
+        aria-label="Loading Vybe Music"
+        style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#000000;color:#FFFFFF;font-family:'Plus Jakarta Sans','DM Sans',system-ui,sans-serif;"
+      >
+        <div style="border-radius:20px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,0.6);">
+          <img
+            src="/vybe-logo.png?v=6"
+            alt="Vybe Music"
+            width="84"
+            height="84"
+            style="width:84px;height:84px;border-radius:20px;object-fit:cover;display:block;"
+          />
+        </div>
+        <div style="font-size:24px;font-weight:800;letter-spacing:-0.025em;">
+          Vybe Music
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

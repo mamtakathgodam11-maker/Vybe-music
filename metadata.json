@@ -1,0 +1,6 @@
+{
+  "name": "Vybe Music",
+  "description": "Free, ad-free music streaming inspired by Spotify with instant playback, custom playlists, and offline listening.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="vybeRedGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FE3A4D" />
+      <stop offset="100%" stop-color="#B80020" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#vybeRedGrad)" />
+  <g fill="#FFFFFF">
+    <rect x="96" y="131" width="48" height="130" rx="24" />
+    <rect x="164" y="177" width="48" height="160" rx="24" />
+    <rect x="232" y="249" width="48" height="136" rx="24" />
+    <rect x="300" y="177" width="48" height="160" rx="24" />
+    <rect x="368" y="131" width="48" height="130" rx="24" />
+  </g>
+</svg>
